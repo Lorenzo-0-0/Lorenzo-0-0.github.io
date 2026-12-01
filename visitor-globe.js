@@ -88,6 +88,12 @@ window.initVisitorGlobe = function (el, caption, linkUrl) {
       c.autoRotateSpeed = 0.7;
       c.enableZoom = false;
 
+      // Phones: bring the camera closer (default altitude 2.5) so the sphere
+      // fills more of its 240px square instead of floating in empty space.
+      if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) {
+        world.pointOfView({ altitude: 1.55 }, 0);
+      }
+
       drawFromGoatCounter(world, centroids);
     }).catch(function () { /* asset failure — leave section empty, don't break page */ });
   }
