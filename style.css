@@ -461,12 +461,17 @@ a:hover { text-decoration: underline; }
   font-size: 13px;
   letter-spacing: 0.03em;
 }
-/* Accepted venues are set at the paper-title size (22px; 20px on phones) */
+/* Accepted venues read exactly like the venue highlight in News
+   (.news-item + .news-highlight): ET Book bold in the accent,
+   19.5px (17.5px on phones), natural casing, no tracking */
 .venue--red {
+  font-family: var(--text-serif);
+  font-size: 19.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--accent);
-  font-size: 22px;
-  line-height: 1.32;
-  letter-spacing: 0.1em;
 }
 .pub-title {
   font-family: var(--serif);
@@ -676,7 +681,7 @@ sup.eq {
     height: auto;
   }
   .pub-title { font-size: 20px; }
-  .venue--red { font-size: 20px; }
+  .venue--red { font-size: 17.5px; }
   .pub-authors { font-size: 14px; }
 
   .row { flex-wrap: wrap; }
