@@ -10,7 +10,7 @@
   <!-- Fonts are self-hosted (assets/fonts): Google Fonts does not load in mainland China -->
   <link rel="preload" href="assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=42" />
+  <link rel="stylesheet" href="style.css?v=43" />
 </head>
 <body>
 
@@ -33,7 +33,11 @@
 
     <!-- ===== Hero ===== -->
     <header class="hero">
-      <img class="hero-photo" src="assets/photo.jpg?v=2" alt="Jingliang Li" />
+      <picture class="hero-picture">
+        <!-- Phones load a face-centred square crop, shown as a circle -->
+        <source media="(max-width: 768px)" srcset="assets/photo-avatar.jpg?v=1" />
+        <img class="hero-photo" src="assets/photo.jpg?v=2" alt="Jingliang Li" />
+      </picture>
       <div class="hero-text">
         <h1>Jingliang Li</h1>
         <p class="bio">
@@ -211,7 +215,7 @@
             <a href="https://cgi.csc.liv.ac.uk/~anguyen/" target="_blank" rel="noopener">Anh Nguyen</a>,
             <a href="https://laurasevilla.me" target="_blank" rel="noopener">Laura Sevilla-Lara</a>,
             <a href="http://hxu.rocks" target="_blank" rel="noopener">Huazhe Xu</a>,
-            <a href="https://mbzuai.ac.ae/study/faculty/gregory-chirikjian/" target="_blank" rel="noopener">Gregory S. Chirikjian</a>,
+            <a href="https://me.udel.edu/faculty/gregory-s-chirikjian/" target="_blank" rel="noopener">Gregory S. Chirikjian</a>,
             <a href="https://people.inf.ethz.ch/pomarc/" target="_blank" rel="noopener">Marc Pollefeys</a>,
             <a href="https://www.oiermees.com" target="_blank" rel="noopener">Oier Mees</a>,
             <a href="https://hkustai.github.io/" target="_blank" rel="noopener">Hui Xiong</a>,
