@@ -31,8 +31,19 @@
       wrap.classList.remove('is-playing');
     }
     clips.push({ wrap: wrap, stop: stop });
-    // the first frame: reported by the browser where it can, otherwise the playback time is seen to move
-    if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(reveal);
+    // the clip is on the screen: two frames in a row while it plays, as the browser reports them where it can
+    // (a single frame can be reported before the picture is there); otherwise the playback time is seen to move
+    if (vid.requestVideoFrameCallback) {
+      var n = 0;
+      var wait = function () {
+        vid.requestVideoFrameCallback(function () {
+          if (hasFrame) return;
+          n = (!vid.paused && !vid.seeking) ? n + 1 : 0;
+          if (n >= 2) reveal(); else wait();
+        });
+      };
+      wait();
+    }
     vid.addEventListener('timeupdate', function () {
       if (hasFrame || vid.paused || vid.seeking || vid.readyState < 2) return;
       if (t0 < 0) t0 = vid.currentTime; else if (vid.currentTime !== t0) reveal();
