@@ -555,12 +555,13 @@ sup.corr {
   margin: 0;
 }
 
-/* ============ Publication video teaser (hover to play) ============ */
+/* ============ Publication video teaser (hover to play, tap on a phone) ============ */
 .pub-teaser--video {
   position: relative;
   overflow: hidden;
   padding: 0;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 .pub-teaser--video .teaser-still,
 .pub-teaser--video .teaser-video {
@@ -576,7 +577,8 @@ sup.corr {
   transition: opacity 0.15s ease;
   pointer-events: none;
 }
-.pub-teaser--video:hover .teaser-video {
+/* shown by script.js once the clip has a frame: until then the figure stays, also on a phone */
+.pub-teaser--video.is-playing .teaser-video {
   opacity: 1;
 }
 
