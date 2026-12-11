@@ -608,29 +608,32 @@ sup.corr {
 .btn--disabled { color: #B8B4B0; cursor: default; }
 
 /* ============ Miscellaneous ============ */
-/* A few personal lines in the News type, each led by an accent middot
-   like the one between the Research Interests terms */
+/* A few personal lines in the News type, a size smaller, each led by its own
+   glyph: the basketball emoji, and a drawn dumbbell (Unicode has none) */
 .misc-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 .misc-list li {
-  position: relative;
-  padding-left: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
   font-family: var(--text-serif);
-  font-size: 19.5px;
-  line-height: 1.5;
+  font-size: 17px;
+  line-height: 1.55;
   color: var(--body);
 }
-.misc-list li::before {
-  content: "\00B7";
-  position: absolute;
-  left: 4px;
-  color: var(--accent);
-  font-family: var(--sans);
-  font-weight: 700;
+/* The icon box is one text line tall, so the glyph centres on the first line */
+.misc-icon {
+  flex: 0 0 1.3em;
+  height: 1.55em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+.misc-emoji { font-size: 1.05em; line-height: 1; }
+.misc-icon img { width: 1.3em; height: 1.3em; display: block; }
 
 /* ============ Visitor map ============ */
 .visitor-section {
@@ -786,8 +789,8 @@ sup.corr {
     font-size: 17.5px;
     line-height: 1.55;
   }
-  .misc-list li { font-size: 17.5px; line-height: 1.55; padding-left: 20px; text-wrap: pretty; }
-  .misc-list li::before { left: 2px; }
+  .misc-list li { font-size: 16px; line-height: 1.6; gap: 10px; text-wrap: pretty; }
+  .misc-icon { height: 1.6em; }
 
   /* Research interests: a centred stack */
   .tag { font-size: 18px; }
