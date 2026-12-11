@@ -607,6 +607,31 @@ sup.corr {
 .btn:hover { text-decoration: none; }
 .btn--disabled { color: #B8B4B0; cursor: default; }
 
+/* ============ Miscellaneous ============ */
+/* A few personal lines in the News type, each led by an accent middot
+   like the one between the Research Interests terms */
+.misc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.misc-list li {
+  position: relative;
+  padding-left: 24px;
+  font-family: var(--text-serif);
+  font-size: 19.5px;
+  line-height: 1.5;
+  color: var(--body);
+}
+.misc-list li::before {
+  content: "\00B7";
+  position: absolute;
+  left: 4px;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-weight: 700;
+}
+
 /* ============ Visitor map ============ */
 .visitor-section {
   display: flex;
@@ -761,6 +786,8 @@ sup.corr {
     font-size: 17.5px;
     line-height: 1.55;
   }
+  .misc-list li { font-size: 17.5px; line-height: 1.55; padding-left: 20px; text-wrap: pretty; }
+  .misc-list li::before { left: 2px; }
 
   /* Research interests: a centred stack */
   .tag { font-size: 18px; }
